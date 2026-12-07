@@ -33,10 +33,9 @@ exec zsh
 `bootstrap.sh` is idempotent — safe to re-run any time. It:
 
 1. Installs packages (Homebrew + `Brewfile` on macOS; apt/dnf/pacman on Linux),
-   including `lazygit`, `ripgrep`, `fd`, and `uv` (Python).
+   including `ripgrep` and `uv` (Python).
 2. Installs Oh My Zsh, Powerlevel10k, zsh plugins, and Claude Code.
 3. Symlinks configs into `$HOME` with Stow (shared packages + the current OS package).
-4. Pre-installs Neovim plugins for the vendored **LazyVim** config (headless sync).
 
 After first run (macOS): open **iTerm2**, set its font to **Monaspace Neon** (the
 `-nf` build, so icons render), and run *iTerm2 → Make iTerm2 Default Term*. See
@@ -53,6 +52,22 @@ straight in the repo — just commit them.
 Fonts installed (GitHub's type system): **Monaspace** (code), **Mona Sans**
 (body), **Hubot Sans** (display).
 
+## Vim
+
+Plain Vim with no plugins, so the same habits work on any machine or server.
+The system Vim is enough (macOS ships 9.x). `vim/.vimrc` is a single,
+commented file. To use it elsewhere, copy it to `~/.vimrc`, or to
+`~/_vimrc` for native gVim on Windows.
+
+| Key | Does |
+|---|---|
+| `<Space>e` / `-` | file tree: netrw sidebar / netrw in this window |
+| `<Space>/ pattern` | project search (ripgrep if present) → quickfix list |
+| `<Space>*` | search the word under the cursor |
+| `]q` / `[q` | next / previous search result |
+| `:find *part<Tab>` | open a file by name |
+| `<C-l>` | clear search highlight |
+
 ## Layout
 
 ```
@@ -61,7 +76,7 @@ dotfiles/
 ├── Brewfile            # macOS packages
 ├── zsh/.zshrc          # shared shell config
 ├── p10k/.p10k.zsh      # Powerlevel10k prompt
-├── nvim/.config/nvim/  # Neovim — LazyVim (edit lua/plugins/ to customize)
+├── vim/.vimrc          # plain Vim, no plugins (portable to Windows/servers)
 ├── claude/.claude/     # Claude Code settings.json
 ├── iterm2/             # iTerm2 prefs (loaded via PrefsCustomFolder, not stowed)
 ├── macos/              # macOS-only — stowed only on Darwin (zsh conf.d, Karabiner)

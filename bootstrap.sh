@@ -49,42 +49,14 @@ install_packages_macos() {
 install_packages_linux() {
   log "Installing packages via system package manager"
   if   command -v apt-get >/dev/null 2>&1; then
-    sudo apt-get update && sudo apt-get install -y stow zsh neovim git curl ripgrep fd-find
+    sudo apt-get update && sudo apt-get install -y stow zsh vim git curl ripgrep
   elif command -v dnf    >/dev/null 2>&1; then
-    sudo dnf install -y stow zsh neovim git curl ripgrep fd-find
+    sudo dnf install -y stow zsh vim-enhanced git curl ripgrep
   elif command -v pacman >/dev/null 2>&1; then
-    sudo pacman -Sy --noconfirm stow zsh neovim git curl ripgrep fd
+    sudo pacman -Sy --noconfirm stow zsh vim git curl ripgrep
   else
-    warn "No supported package manager (apt/dnf/pacman). Install stow, zsh, neovim, git manually."
+    warn "No supported package manager (apt/dnf/pacman). Install stow, zsh, vim, git manually."
   fi
-}
-
-# lazygit isn't in every distro's default repos (notably Debian/Ubuntu apt),
-# so install via package manager when available, else the GitHub release binary.
-install_lazygit() {
-  [[ "$OS" == macos ]] && return # handled by Brewfile
-  command -v lazygit >/dev/null 2>&1 && { log "lazygit already installed"; return; }
-  if   command -v dnf    >/dev/null 2>&1 && sudo dnf install -y lazygit;          then return
-  elif command -v pacman >/dev/null 2>&1 && sudo pacman -S --noconfirm lazygit;   then return
-  fi
-  log "Installing lazygit from GitHub release"
-  local ver arch tmp
-  ver="$(curl -fsSL https://api.github.com/repos/jesseduffield/lazygit/releases/latest \
-        | grep -oP '"tag_name":\s*"v\K[^"]+')" || { warn "could not resolve lazygit version"; return; }
-  case "$(uname -m)" in
-    x86_64|amd64)  arch=x86_64 ;;
-    aarch64|arm64) arch=arm64 ;;
-    *) warn "unknown arch $(uname -m); install lazygit manually"; return ;;
-  esac
-  tmp="$(mktemp -d)"
-  if curl -fsSL "https://github.com/jesseduffield/lazygit/releases/latest/download/lazygit_${ver}_Linux_${arch}.tar.gz" -o "$tmp/lg.tar.gz" \
-     && tar -xzf "$tmp/lg.tar.gz" -C "$tmp" lazygit; then
-    mkdir -p "$HOME/.local/bin"
-    install "$tmp/lazygit" "$HOME/.local/bin/lazygit"
-  else
-    warn "lazygit download failed; install it manually"
-  fi
-  rm -rf "$tmp"
 }
 
 # uv isn't packaged in most distro repos; use Astral's official installer.
@@ -149,12 +121,13 @@ stow_packages() {
   fi
   backup_if_real_file "$HOME/.zshrc"
   backup_if_real_file "$HOME/.p10k.zsh"
+  backup_if_real_file "$HOME/.vimrc"
 
   # Ensure ~/.claude exists as a real dir so Stow links only settings.json,
   # not the whole directory (which Claude fills with local state).
   mkdir -p "$HOME/.claude"
 
-  local shared=(zsh p10k nvim claude)
+  local shared=(zsh p10k vim claude)
   log "Stowing shared packages: ${shared[*]}"
   stow --dir="$DOTFILES" --target="$HOME" --restow "${shared[@]}"
 
@@ -169,14 +142,6 @@ stow_packages() {
     log "Stowing OS package: $OS"
     stow --dir="$DOTFILES" --target="$HOME" --restow "$OS"
   fi
-}
-
-# ---- LazyVim ---------------------------------------------------------------
-sync_lazyvim() {
-  command -v nvim >/dev/null 2>&1 || { warn "nvim not found; skipping plugin sync"; return; }
-  log "Installing Neovim plugins (LazyVim) — headless"
-  nvim --headless "+Lazy! sync" +qa 2>/dev/null \
-    || warn "Plugin sync didn't complete; it will finish on first 'nvim' launch"
 }
 
 # ---- iTerm2 ----------------------------------------------------------------
@@ -219,10 +184,8 @@ main() {
   install_oh_my_zsh
   install_zsh_extras
   install_claude_code
-  install_lazygit
   install_uv
   stow_packages
-  sync_lazyvim
   configure_iterm2
   configure_karabiner
 

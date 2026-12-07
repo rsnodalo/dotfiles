@@ -26,10 +26,9 @@ plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 [[ -r "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
 
 # ---- Editor ----------------------------------------------------------------
-export EDITOR="nvim"
-export VISUAL="nvim"
-alias vim="nvim"
-alias vi="nvim"
+# Plain Vim everywhere (macOS ships it; config in vim/.vimrc).
+export EDITOR="vim"
+export VISUAL="vim"
 
 # ---- Drop-in config: per-OS (macos/linux package) and per-machine ----------
 # Each OS Stow package drops a file here; nothing in this file needs to change.
