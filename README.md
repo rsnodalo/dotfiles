@@ -33,7 +33,7 @@ exec zsh
 `bootstrap.sh` is idempotent — safe to re-run any time. It:
 
 1. Installs packages (Homebrew + `Brewfile` on macOS; apt/dnf/pacman on Linux),
-   including `lazygit`, `ripgrep`, and `fd`.
+   including `lazygit`, `ripgrep`, `fd`, and `uv` (Python).
 2. Installs Oh My Zsh, Powerlevel10k, zsh plugins, and Claude Code.
 3. Symlinks configs into `$HOME` with Stow (shared packages + the current OS package).
 4. Pre-installs Neovim plugins for the vendored **LazyVim** config (headless sync).

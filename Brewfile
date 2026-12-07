@@ -5,6 +5,7 @@ brew "git"
 brew "lazygit" # terminal UI for git (LazyVim <leader>gg)
 brew "ripgrep" # fast search — required by LazyVim Telescope/grep
 brew "fd"      # fast file finder — used by LazyVim pickers
+brew "uv"      # Python package/project manager (also manages Python versions)
 
 # Terminal
 cask "iterm2"

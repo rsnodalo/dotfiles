@@ -87,6 +87,17 @@ install_lazygit() {
   rm -rf "$tmp"
 }
 
+# uv isn't packaged in most distro repos; use Astral's official installer.
+# It drops uv + uvx into ~/.local/bin (already on PATH via .zshrc), and
+# UV_NO_MODIFY_PATH stops it from editing shell rc files we manage here.
+install_uv() {
+  [[ "$OS" == macos ]] && return # handled by Brewfile
+  command -v uv >/dev/null 2>&1 && { log "uv already installed"; return; }
+  log "Installing uv"
+  curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh \
+    || warn "uv install failed; see https://docs.astral.sh/uv/getting-started/installation/"
+}
+
 # ---- zsh ecosystem ---------------------------------------------------------
 install_oh_my_zsh() {
   if [[ -d "$HOME/.oh-my-zsh" ]]; then
@@ -209,6 +220,7 @@ main() {
   install_zsh_extras
   install_claude_code
   install_lazygit
+  install_uv
   stow_packages
   sync_lazyvim
   configure_iterm2
