@@ -29,14 +29,14 @@ silent! packadd cfilter        " :Cfilter pat — narrow the quickfix list
 set hidden                     " switch buffers without saving first
 set confirm                    " ask to save instead of refusing to quit
 set autoread                   " pick up files changed outside Vim
-set expandtab shiftwidth=4 softtabstop=4 shiftround autoindent
+set expandtab shiftwidth=2 softtabstop=2 shiftround autoindent
 set virtualedit=block          " visual-block can go past line ends
 set undolevels=10000
 " The system clipboard stays separate: y / d / p never touch it.
 " Copy out with "+y (or ⌘C on macOS — see the end of this file).
 
 " ---- Display ---------------------------------------------------------------
-set number relativenumber
+set number
 set cursorline
 set nowrap linebreak           " long lines (CSV, SQL) stay on one row
 set sidescroll=1 sidescrolloff=8
