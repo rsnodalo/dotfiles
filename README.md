@@ -66,7 +66,16 @@ commented file. To use it elsewhere, copy it to `~/.vimrc`, or to
 | `<Space>*` | search the word under the cursor |
 | `]q` / `[q` | next / previous search result |
 | `:find *part<Tab>` | open a file by name |
-| `<C-l>` | clear search highlight |
+| `gcc` / `gc` (visual) | toggle comment |
+| `<C-h/j/k/l>` | move between windows |
+| `<Space>-` / `<Space>\|` | split below / right |
+| `<S-h>` / `<S-l>` | previous / next buffer (`<Space>bd` closes) |
+| `<Space>ur` | clear search highlight |
+
+Kept from LazyVim's defaults: highlight on yank, cursorline, bar cursor in
+insert mode, a popup menu for `:` completion, `q` to close help/quickfix,
+wrap + spell in Markdown and commit messages, auto-reload of changed files,
+and creating missing folders on `:w`.
 
 ## Layout
 
