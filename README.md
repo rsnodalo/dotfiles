@@ -58,7 +58,9 @@ Fonts installed (GitHub's type system): **Monaspace** (code), **Mona Sans**
 
 ## Vim
 
-Plain Vim with no plugins, so the same habits work on any machine or server.
+Plain Vim with no plugins, so the same habits work on any machine or server. Colours
+come from `vim/.vim/colors/github.vim`, a GitHub-inspired (Primer) scheme
+with dark and light variants (`set background=light` to switch).
 The system Vim is enough (macOS ships 9.x). `vim/.vimrc` is a single,
 commented file. To use it elsewhere, copy it to `~/.vimrc`, or to
 `~/_vimrc` for native gVim on Windows.
@@ -90,7 +92,7 @@ dotfiles/
 ├── Brewfile            # macOS packages
 ├── zsh/.zshrc          # shared shell config
 ├── p10k/.p10k.zsh      # Powerlevel10k prompt
-├── vim/.vimrc          # plain Vim, no plugins (portable to Windows/servers)
+├── vim/               # plain Vim, no plugins: .vimrc + .vim/colors/github.vim
 ├── claude/.claude/     # Claude Code settings.json
 ├── iterm2/             # iTerm2 prefs (loaded via PrefsCustomFolder, not stowed)
 ├── macos/              # macOS-only — stowed only on Darwin (zsh conf.d, Karabiner)

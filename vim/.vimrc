@@ -1,62 +1,73 @@
 " ============================================================================
 "  ~/.vimrc — plain Vim, no plugins.
-"  One file for macOS, Linux and Windows (Git Bash reads ~/.vimrc; native
-"  gVim reads ~/_vimrc — copy it there). Needs Vim 8.2+, best on 9.1.
-"  Keeps the LazyVim defaults worth having; everything else is stock Vim.
+"
+"  Same file on macOS, Linux and Windows. Needs Vim 8.2+; best on 9.1.
+"    macOS / Linux / Git Bash:  ~/.vimrc    + ~/.vim/colors/github.vim
+"    Windows gVim / vim.exe:    ~/_vimrc    + ~/vimfiles/colors/github.vim
+"
 "  Anything unclear:  :help '<option>'   e.g.  :help 'smartcase'
 " ============================================================================
 
 set encoding=utf-8
 scriptencoding utf-8
 
-" Vim's own sensible defaults (syntax, filetype plugins, incsearch, wildmenu,
-" scrolloff, mouse, matchit, restore cursor position, ...). It's skipped once
-" a vimrc exists, so load it here.
+" Vim's own sane defaults: syntax + filetype detection, incsearch, wildmenu,
+" scrolloff, mouse, matchit, jump to last cursor position on reopen. Vim
+" skips this file once a vimrc exists, so load it explicitly.
 unlet! skip_defaults_vim
 source $VIMRUNTIME/defaults.vim
 
 let mapleader = " "
 
 " Optional packages bundled with Vim 9.1 (silently skipped on older Vims).
-silent! packadd comment        " gcc / gc{motion} / visual gc — toggle comments
-silent! packadd hlyank         " briefly highlight yanked text
+silent! packadd comment        " gcc / gc{motion} / visual gc: toggle comments
+silent! packadd hlyank         " flash yanked text
 silent! packadd editorconfig   " respect a project's .editorconfig
 silent! packadd cfilter        " :Cfilter pat — narrow the quickfix list
 
 " ---- Editing ---------------------------------------------------------------
 set hidden                     " switch buffers without saving first
 set confirm                    " ask to save instead of refusing to quit
-set ignorecase smartcase       " case-insensitive unless the pattern has caps
-set hlsearch                   " <leader>ur clears it (mapped below)
+set autoread                   " pick up files changed outside Vim
 set expandtab shiftwidth=4 softtabstop=4 shiftround autoindent
 set virtualedit=block          " visual-block can go past line ends
 set undolevels=10000
-set autoread                   " pick up files changed outside Vim
-" Clipboard stays separate on purpose: y / d / p never touch it.
-" ⌘C on a visual selection copies it (see "⌘C" below), as does "+y.
+" The system clipboard stays separate: y / d / p never touch it.
+" Copy out with "+y (or ⌘C on macOS — see the end of this file).
 
-" ---- Look ------------------------------------------------------------------
+" ---- Display ---------------------------------------------------------------
 set number relativenumber
 set cursorline
-set nowrap linebreak           " long lines (CSV, SQL) stay on one row;
-set sidescroll=1 sidescrolloff=8   " if wrap is on, break at words
+set nowrap linebreak           " long lines (CSV, SQL) stay on one row
+set sidescroll=1 sidescrolloff=8
 set splitright splitbelow
-if exists('+splitkeep') | set splitkeep=screen | endif
-if exists('+smoothscroll') | set smoothscroll | endif
 set winminwidth=5
-set pumheight=10               " completion menu at most 10 rows
-set wildmode=longest:full,full
-if has('patch-8.2.4325') | set wildoptions=pum | endif  " popup menu for :cmd<Tab>
-set list listchars=tab:»\ ,trail:·,nbsp:␣
-set fillchars=vert:│,eob:\     " solid split bars, no ~ past end of file
 set laststatus=2
 set statusline=\ %f\ %m%r%h%w%=%y\ \ %l:%c\ \ %p%%\
+set list listchars=tab:»\ ,trail:·,nbsp:␣
+set fillchars=vert:│,eob:\     " solid split bars, no ~ past end of file
+set pumheight=10               " completion menu at most 10 rows
+set wildmode=longest:full,full
+if has('patch-8.2.4325') | set wildoptions=pum | endif   " popup :cmd<Tab>
+if exists('+splitkeep')   | set splitkeep=screen | endif
+if exists('+smoothscroll') | set smoothscroll | endif
 
-if has('termguicolors') && $COLORTERM =~# 'truecolor\|24bit'
+" Cursor: bar in insert, underline in replace, block in normal.
+if !has('gui_running')
+  let &t_SI = "\e[6 q"
+  let &t_SR = "\e[4 q"
+  let &t_EI = "\e[2 q"
+endif
+
+" ---- Colours ---------------------------------------------------------------
+" Truecolor where the terminal supports it (iTerm2, Windows Terminal, the
+" Windows console); github.vim falls back to 256 colours otherwise.
+if has('termguicolors') &&
+      \ ($COLORTERM =~# 'truecolor\|24bit' || exists('$WT_SESSION') || has('vcon'))
   set termguicolors
 endif
-" Let the terminal's background (and its transparency) show through:
-" clear the background the colorscheme paints, whichever scheme is loaded.
+
+" Let the terminal's background (and its transparency) show through.
 augroup transparent_bg
   autocmd!
   autocmd ColorScheme * for s:group in ['Normal', 'NonText', 'EndOfBuffer',
@@ -64,14 +75,13 @@ augroup transparent_bg
         \ | execute 'highlight' s:group 'guibg=NONE ctermbg=NONE'
         \ | endfor
 augroup END
-silent! colorscheme habamax    " ships with Vim 9; ignored if missing
 
-" Cursor: bar in insert, underline in replace, block in normal (like Neovim).
-if !has('gui_running')
-  let &t_SI = "\e[6 q"
-  let &t_SR = "\e[4 q"
-  let &t_EI = "\e[2 q"
-endif
+set background=dark            " or light — github.vim has both
+try
+  colorscheme github
+catch /E185/                   " colors/github.vim not copied over yet
+  silent! colorscheme habamax
+endtry
 
 " ---- Files: swap + persistent undo, kept out of project folders ------------
 let s:dir = expand(has('win32') ? '~/vimfiles' : '~/.vim')
@@ -84,12 +94,16 @@ let &undodir   = s:dir . '/undo//'
 let &directory = s:dir . '/swap//'
 set undofile
 
-" ---- Finding files: :find *part<Tab>  (searches below the current dir) ----
+" ---- Search ----------------------------------------------------------------
+set ignorecase smartcase       " case-insensitive unless the pattern has caps
+set hlsearch                   " <leader>ur clears it
+
+" Files by name:  :find *part<Tab>   (searches below the current directory)
 set path+=**
 set wildignore+=*/.git/*,*/node_modules/*,*/__pycache__/*,*/.venv/*
 
-" ---- Project search: <leader>/ pattern  ->  results in the quickfix list ---
-"  :copen / :cclose     show / hide results      ]q  [q   next / prev hit
+" Project-wide:  :Grep pattern  -> results in the quickfix list.
+" Uses ripgrep when installed, else grep (Windows without rg: findstr).
 if executable('rg')
   set grepprg=rg\ --vimgrep\ --smart-case\ --hidden\ --glob=!.git
   set grepformat=%f:%l:%c:%m
@@ -99,14 +113,14 @@ endif
 command! -nargs=+ -complete=file Grep execute 'silent grep! <args>' | redraw!
 
 " ---- File tree: netrw (built in) -------------------------------------------
-"  Inside netrw:  <CR> open   -  up a dir   %  new file   d  new dir
-"                 R  rename   D  delete     gh toggle dotfiles   i  cycle view
+"  <CR> open   -  up a dir   %  new file   d  new dir   R  rename   D  delete
+"  gh  toggle dotfiles       i  cycle list style
 let g:netrw_banner    = 0
 let g:netrw_liststyle = 3      " tree view
 let g:netrw_winsize   = 25     " sidebar width (%) for :Lexplore
 
-" ---- Mappings (LazyVim's defaults that plain Vim can do) -------------------
-" Files & search
+" ---- Mappings --------------------------------------------------------------
+" Files and search
 nnoremap <leader>e :Lexplore<CR>
 nnoremap - :Explore<CR>
 nnoremap <leader>/ :Grep<Space>
@@ -114,16 +128,6 @@ nnoremap <leader>* :Grep <C-r><C-w><CR>
 nnoremap ]q :cnext<CR>
 nnoremap [q :cprevious<CR>
 nnoremap <silent> <leader>ur :nohlsearch<CR>:redraw!<CR>
-
-" ⌘C copies the visual selection to the macOS clipboard. iTerm2 keeps ⌘ keys
-" to itself, so its "Vim" profile (iterm2/DynamicProfiles/vim.json) switches
-" on while Vim runs and sends ESC[99;9u for ⌘C; Vim reads that as <F13>.
-" Everywhere outside Vim, ⌘C is iTerm2's normal copy.
-silent! execute "set <F13>=\e[99;9u"
-xnoremap <F13> "+y
-nnoremap <F13> <Nop>
-inoremap <F13> <Nop>
-cnoremap <F13> <Nop>
 
 " Windows: <C-h/j/k/l> to move, <leader>- / <leader>| to split
 nnoremap <C-h> <C-w>h
@@ -168,6 +172,17 @@ augroup vimrc
         \ | call mkdir(expand('<afile>:p:h'), 'p') | endif
 augroup END
 
-" ---- Filetypes -------------------------------------------------------------
 " The SQL ftplugin maps <C-c>… in insert mode, which makes <C-c> lag.
 let g:omni_sql_no_default_maps = 1
+
+" ---- macOS + iTerm2: ⌘C copies the visual selection ------------------------
+" iTerm2 keeps ⌘ keys to itself, so its "Vim" profile (dotfiles:
+" iterm2/DynamicProfiles/vim.json) switches on while Vim runs and sends
+" ESC[99;9u for ⌘C; Vim reads that as <F13>. Not needed on other machines.
+if has('mac') && !has('gui_running')
+  execute "set <F13>=\e[99;9u"
+  xnoremap <F13> "+y
+  nnoremap <F13> <Nop>
+  inoremap <F13> <Nop>
+  cnoremap <F13> <Nop>
+endif

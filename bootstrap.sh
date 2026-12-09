@@ -126,6 +126,8 @@ stow_packages() {
   # Ensure ~/.claude exists as a real dir so Stow links only settings.json,
   # not the whole directory (which Claude fills with local state).
   mkdir -p "$HOME/.claude"
+  # Same for ~/.vim: link only colors/, since Vim writes undo/swap files there.
+  mkdir -p "$HOME/.vim"
 
   local shared=(zsh p10k vim claude)
   log "Stowing shared packages: ${shared[*]}"
