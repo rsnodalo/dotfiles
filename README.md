@@ -58,12 +58,16 @@ Fonts installed (GitHub's type system): **Monaspace** (code), **Mona Sans**
 
 ## Vim
 
-Plain Vim with no plugins, so the same habits work on any machine or server. Colours
-come from `vim/.vim/colors/github.vim`, a GitHub-inspired (Primer) scheme
-with dark and light variants (`set background=light` to switch).
-The system Vim is enough (macOS ships 9.x). `vim/.vimrc` is a single,
-commented file. To use it elsewhere, copy it to `~/.vimrc`, or to
-`~/_vimrc` for native gVim on Windows.
+Plain Vim with no plugins, so the same habits work on any machine or server.
+The system Vim is enough (macOS ships 9.x). Two files:
+
+- `vim/.vimrc`: the commented config.
+- `vim/.vim/colors/github.vim`: a GitHub-inspired (Primer) colorscheme with
+  dark and light variants (`set background=light` to switch).
+
+To use them elsewhere, copy them to `~/.vimrc` and `~/.vim/colors/`. For native
+Vim on Windows, use `~/_vimrc` and `~/vimfiles/colors/`. Without the colours
+file, the config falls back to the built-in `habamax` scheme.
 
 | Key | Does |
 |---|---|
