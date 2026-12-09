@@ -40,6 +40,10 @@ exec zsh
 After first run (macOS): open **iTerm2**, set its font to **Monaspace Neon** (the
 `-nf` build, so icons render), and run *iTerm2 → Make iTerm2 Default Term*. See
 [`iterm2/README.md`](iterm2/README.md) to make its settings version-controlled.
+Then turn on *Settings → Profiles → Default → General → Load shell integration
+automatically*: it lets iTerm2 switch to the **Vim** dynamic profile
+(`iterm2/DynamicProfiles/vim.json`) while `vim` runs, which makes **⌘C copy the
+Vim visual selection**.
 
 **Karabiner-Elements** (macOS) maps **Caps Lock → Hyper (⌃⌥⇧⌘) when held,
 Escape when tapped**. On first launch approve its driver extension and grant
@@ -71,8 +75,7 @@ commented file. To use it elsewhere, copy it to `~/.vimrc`, or to
 | `<Space>-` / `<Space>\|` | split below / right |
 | `<S-h>` / `<S-l>` | previous / next buffer (`<Space>bd` closes) |
 | `<Space>ur` | clear search highlight |
-| `"+y` | copy to the macOS clipboard (yank/delete never touch it) |
-| `⌥`-drag, then `⌘C` | copy an iTerm2 selection out of Vim (`:set nonu nornu` first to skip line numbers) |
+| `⌘C` (visual) / `"+y` | copy to the macOS clipboard (yank/delete never touch it) |
 
 Kept from LazyVim's defaults: highlight on yank, cursorline, bar cursor in
 insert mode, a popup menu for `:` completion, `q` to close help/quickfix,

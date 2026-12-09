@@ -1,0 +1,13 @@
+{
+  "Profiles": [
+    {
+      "Name": "Vim",
+      "Guid": "4E1C2B9A-6D3F-4A8E-9B7C-0D5E1F2A3B4C",
+      "Dynamic Profile Parent Name": "Default",
+      "Bound Hosts": ["&vim"],
+      "Keyboard Map": {
+        "0x63-0x100000": { "Action": 10, "Text": "[99;9u" }
+      }
+    }
+  ]
+}

@@ -33,7 +33,7 @@ set virtualedit=block          " visual-block can go past line ends
 set undolevels=10000
 set autoread                   " pick up files changed outside Vim
 " Clipboard stays separate on purpose: y / d / p never touch it.
-" Copy out with "+y, or in iTerm2 ⌥-drag to select, then ⌘C.
+" ⌘C on a visual selection copies it (see "⌘C" below), as does "+y.
 
 " ---- Look ------------------------------------------------------------------
 set number relativenumber
@@ -55,6 +55,15 @@ set statusline=\ %f\ %m%r%h%w%=%y\ \ %l:%c\ \ %p%%\
 if has('termguicolors') && $COLORTERM =~# 'truecolor\|24bit'
   set termguicolors
 endif
+" Let the terminal's background (and its transparency) show through:
+" clear the background the colorscheme paints, whichever scheme is loaded.
+augroup transparent_bg
+  autocmd!
+  autocmd ColorScheme * for s:group in ['Normal', 'NonText', 'EndOfBuffer',
+        \ 'LineNr', 'SignColumn', 'FoldColumn', 'Folded']
+        \ | execute 'highlight' s:group 'guibg=NONE ctermbg=NONE'
+        \ | endfor
+augroup END
 silent! colorscheme habamax    " ships with Vim 9; ignored if missing
 
 " Cursor: bar in insert, underline in replace, block in normal (like Neovim).
@@ -105,6 +114,16 @@ nnoremap <leader>* :Grep <C-r><C-w><CR>
 nnoremap ]q :cnext<CR>
 nnoremap [q :cprevious<CR>
 nnoremap <silent> <leader>ur :nohlsearch<CR>:redraw!<CR>
+
+" ⌘C copies the visual selection to the macOS clipboard. iTerm2 keeps ⌘ keys
+" to itself, so its "Vim" profile (iterm2/DynamicProfiles/vim.json) switches
+" on while Vim runs and sends ESC[99;9u for ⌘C; Vim reads that as <F13>.
+" Everywhere outside Vim, ⌘C is iTerm2's normal copy.
+silent! execute "set <F13>=\e[99;9u"
+xnoremap <F13> "+y
+nnoremap <F13> <Nop>
+inoremap <F13> <Nop>
+cnoremap <F13> <Nop>
 
 " Windows: <C-h/j/k/l> to move, <leader>- / <leader>| to split
 nnoremap <C-h> <C-w>h

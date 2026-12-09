@@ -154,6 +154,16 @@ configure_iterm2() {
   defaults write com.googlecode.iterm2 PrefsCustomFolder -string "$pref_dir"
   defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
   log "iTerm2 will load/save preferences in $pref_dir"
+
+  # Dynamic profiles (e.g. "Vim": ⌘C copies the Vim visual selection). iTerm2
+  # reads them from its own folder, so link each one there.
+  local dyn="$HOME/Library/Application Support/iTerm2/DynamicProfiles"
+  mkdir -p "$dyn"
+  for f in "$pref_dir"/DynamicProfiles/*.json; do
+    [[ -e "$f" ]] && ln -sfn "$f" "$dyn/$(basename "$f")"
+  done
+  warn "Turn on Settings > Profiles > Default > General > 'Load shell integration automatically'"
+  warn "(lets iTerm2 switch to the Vim profile while vim runs)."
   warn "First launch: set font to 'Monaspace Neon' (NF build), run iTerm2 > Make iTerm2 Default Term,"
   warn "and enable Settings > General > Settings > 'Save changes to folder when iTerm2 quits'."
 }
