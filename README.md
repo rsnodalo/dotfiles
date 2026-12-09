@@ -71,6 +71,8 @@ commented file. To use it elsewhere, copy it to `~/.vimrc`, or to
 | `<Space>-` / `<Space>\|` | split below / right |
 | `<S-h>` / `<S-l>` | previous / next buffer (`<Space>bd` closes) |
 | `<Space>ur` | clear search highlight |
+| `"+y` | copy to the macOS clipboard (yank/delete never touch it) |
+| `⌥`-drag, then `⌘C` | copy an iTerm2 selection out of Vim (`:set nonu nornu` first to skip line numbers) |
 
 Kept from LazyVim's defaults: highlight on yank, cursorline, bar cursor in
 insert mode, a popup menu for `:` completion, `q` to close help/quickfix,

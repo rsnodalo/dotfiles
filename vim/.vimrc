@@ -32,10 +32,8 @@ set expandtab shiftwidth=4 softtabstop=4 shiftround autoindent
 set virtualedit=block          " visual-block can go past line ends
 set undolevels=10000
 set autoread                   " pick up files changed outside Vim
-
-if has('clipboard')
-  set clipboard=unnamed        " y / p use the system clipboard
-endif
+" Clipboard stays separate on purpose: y / d / p never touch it.
+" Copy out with "+y, or in iTerm2 ⌥-drag to select, then ⌘C.
 
 " ---- Look ------------------------------------------------------------------
 set number relativenumber
