@@ -90,7 +90,8 @@ install_qmk() {
     log "Cloning qmk_firmware (~2.7 GB)"
     qmk setup --yes || { warn "qmk setup failed; re-run it by hand"; return; }
   fi
-  qmk config user.overlay_dir="$DOTFILES/qmk" user.keymap=rsnodalo >/dev/null
+  qmk config user.overlay_dir="$DOTFILES/qmk" \
+    user.keyboard=gmmk/pro/rev1/ansi user.keymap=rsnodalo >/dev/null
   log "QMK userspace: $DOTFILES/qmk"
 }
 

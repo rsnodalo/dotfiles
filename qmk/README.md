@@ -6,7 +6,7 @@ QMK here (`qmk config user.overlay_dir=…/dotfiles/qmk`).
 
 ```
 qmk/
-├── qmk.json                                   # build targets (both board revisions)
+├── qmk.json                                   # build target: gmmk/pro/rev1/ansi (my board)
 └── keyboards/gmmk/pro/keymaps/rsnodalo/
     ├── keymap.c                               # the keymap (ANSI layout)
     └── rules.mk                               # feature flags
@@ -30,12 +30,12 @@ All GMMK Pro variants report the same USB ID, so check two things:
 ## Build and flash
 
 ```sh
-qmk userspace-compile                  # build every target in qmk.json -> *.bin here
-qmk flash -kb gmmk/pro/rev1/ansi       # build + flash (keymap defaults to rsnodalo)
+qmk userspace-compile      # build every target in qmk.json -> *.bin here
+qmk flash                  # build + flash (defaults: gmmk/pro/rev1/ansi, rsnodalo)
 ```
 
-Use `rev2` instead of `rev1` if that's your board. `qmk flash` waits until the
-keyboard is in bootloader mode:
+My board is rev1 (STM32). For a rev2 board, use `qmk flash -kb gmmk/pro/rev2/ansi`.
+`qmk flash` waits until the keyboard is in bootloader mode:
 
 - **Running this QMK keymap:** press **Fn + \\**.
 - **Running the stock Glorious firmware:** hold **Space + B** while plugging in the cable.
