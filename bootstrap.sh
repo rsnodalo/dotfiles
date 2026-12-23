@@ -70,6 +70,30 @@ install_uv() {
     || warn "uv install failed; see https://docs.astral.sh/uv/getting-started/installation/"
 }
 
+# ---- QMK (keyboard firmware) -----------------------------------------------
+# QMK's official installer: CLI (a uv tool in ~/.local/bin) + compilers and
+# flashing tools. It wipes and re-downloads those on every run, so only run it
+# when qmk is missing; to upgrade, run it by hand. Then `qmk setup` clones
+# qmk_firmware (~2.7 GB) and QMK is pointed at this repo's userspace (qmk/).
+install_qmk() {
+  if command -v qmk >/dev/null 2>&1; then
+    log "QMK CLI already installed"
+  else
+    log "Installing QMK CLI + toolchains"
+    local args=(--confirm --skip-uv)               # uv is installed above
+    [[ "$OS" == macos ]] && args+=(--skip-package-manager) # deps are in the Brewfile
+    curl -fsSL https://install.qmk.fm | sh -s -- "${args[@]}" \
+      || { warn "QMK install failed; see https://docs.qmk.fm/newbs_getting_started"; return; }
+    export PATH="$HOME/.local/bin:$PATH"
+  fi
+  if [[ ! -d "$HOME/qmk_firmware" ]]; then
+    log "Cloning qmk_firmware (~2.7 GB)"
+    qmk setup --yes || { warn "qmk setup failed; re-run it by hand"; return; }
+  fi
+  qmk config user.overlay_dir="$DOTFILES/qmk" user.keymap=rsnodalo >/dev/null
+  log "QMK userspace: $DOTFILES/qmk"
+}
+
 # ---- zsh ecosystem ---------------------------------------------------------
 install_oh_my_zsh() {
   if [[ -d "$HOME/.oh-my-zsh" ]]; then
@@ -197,6 +221,7 @@ main() {
   install_zsh_extras
   install_claude_code
   install_uv
+  install_qmk
   stow_packages
   configure_iterm2
   configure_karabiner

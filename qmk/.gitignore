@@ -1,0 +1,9 @@
+# Firmware built by `qmk userspace-compile` / `qmk compile` lands here.
+*.hex
+*.bin
+*.uf2
+
+# clangd
+compile_commands.json
+.clangd/
+.cache/

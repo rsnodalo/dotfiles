@@ -4,6 +4,15 @@ brew "git"     # newer than the Xcode CLT git
 brew "ripgrep" # fast search — Vim uses it for :grep when present
 brew "uv"      # Python package/project manager (also manages Python versions)
 
+# QMK keyboard firmware: what QMK's installer would otherwise brew-install
+# itself. The CLI + compilers come from that installer (see bootstrap.sh).
+brew "zstd"
+brew "make"
+brew "clang-format"
+brew "dos2unix"
+brew "hidapi"
+brew "libusb"
+
 # Terminal
 cask "iterm2"
 

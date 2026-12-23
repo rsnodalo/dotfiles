@@ -34,7 +34,8 @@ exec zsh
 
 1. Installs packages (Homebrew + `Brewfile` on macOS; apt/dnf/pacman on Linux),
    including `ripgrep` and `uv` (Python).
-2. Installs Oh My Zsh, Powerlevel10k, zsh plugins, and Claude Code.
+2. Installs Oh My Zsh, Powerlevel10k, zsh plugins, Claude Code, and QMK
+   (keyboard firmware CLI + compilers + `~/qmk_firmware`, about 4.5 GB on disk).
 3. Symlinks configs into `$HOME` with Stow (shared packages + the current OS package).
 
 After first run (macOS): open **iTerm2**, set its font to **Monaspace Neon** (the
@@ -98,6 +99,7 @@ dotfiles/
 ├── p10k/.p10k.zsh      # Powerlevel10k prompt
 ├── vim/               # plain Vim, no plugins: .vimrc + .vim/colors/github.vim
 ├── claude/.claude/     # Claude Code settings.json
+├── qmk/               # QMK userspace: GMMK Pro keymap (see qmk/README.md)
 ├── iterm2/             # iTerm2 prefs (loaded via PrefsCustomFolder, not stowed)
 ├── macos/              # macOS-only — stowed only on Darwin (zsh conf.d, Karabiner)
 └── linux/              # Linux-only  — stowed only on Linux
