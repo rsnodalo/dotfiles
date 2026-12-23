@@ -47,7 +47,7 @@ automatically*: it lets iTerm2 switch to the **Vim** dynamic profile
 Vim visual selection**.
 
 **Karabiner-Elements** (macOS) maps **Caps Lock → Hyper (⌃⌥⇧⌘) when held,
-Escape when tapped**. On first launch approve its driver extension and grant
+normal Caps Lock when tapped**. On first launch approve its driver extension and grant
 *Input Monitoring* to `karabiner_grabber` / `karabiner_observer` in
 System Settings → Privacy & Security. Config lives in
 `macos/.config/karabiner/karabiner.json` (the whole dir is stowed, because

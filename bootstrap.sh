@@ -207,7 +207,7 @@ configure_karabiner() {
     warn "Karabiner: approve the driver extension and grant Input Monitoring to"
     warn "karabiner_grabber + karabiner_observer in System Settings > Privacy & Security."
   else
-    log "Karabiner-Elements running — Caps Lock is Hyper (hold) / Escape (tap)"
+    log "Karabiner-Elements running — Caps Lock is Hyper (hold) / Caps Lock (tap)"
   fi
 }
 

@@ -16,7 +16,7 @@ brew "libusb"
 # Terminal
 cask "iterm2"
 
-# Keyboard — Caps Lock → Hyper (⌃⌥⇧⌘) / Escape. Config: macos/.config/karabiner/
+# Keyboard — Caps Lock → Hyper (⌃⌥⇧⌘) held / Caps Lock tapped. Config: macos/.config/karabiner/
 cask "karabiner-elements"
 
 # Fonts — GitHub's type system. The NF build carries the icon glyphs that
